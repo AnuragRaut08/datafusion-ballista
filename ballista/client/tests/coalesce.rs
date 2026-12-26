@@ -63,6 +63,8 @@ mod coalesce {
         "select count(*) as n, sum(t1.v * t2.v) as s from t1 join t2 on t1.k = t2.k",
         // A sorted scan: the final merge reads sorted shuffle output.
         "select id, v from t1 order by v desc, id",
+        // Sorts on an expression over an aggregate. The sort's stage must keep
+        // its sort when the plan is optimized again after it ran.
         "select k, sum(v) as s from t1 group by k order by -sum(v), k",
         "select k, sum(v) as s from t1 group by k order by s + 1, k limit 3",
     ];
